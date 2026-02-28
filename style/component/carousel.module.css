@@ -1,0 +1,13 @@
+.embla {
+  overflow: hidden;
+  width: 100%;
+}
+
+.embla-viewport {
+  display: flex;
+  gap: 12px;
+}
+
+.embla-slide {
+  flex: 0 0 auto;
+}

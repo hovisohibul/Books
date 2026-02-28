@@ -1,0 +1,25 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="31.6049" height="31.6049" rx="6.32099" fill="#1F69FF"/>
+<g clip-path="url(#clip0_7511_59388)">
+<path d="M9.97232 8.46323L8.48633 7.02284H11.4127V9.94922L9.97232 8.46323Z" fill="#FAFAFA"/>
+<rect x="11.4121" y="7.02344" width="2.92638" height="2.92638" fill="#FAFAFA"/>
+<rect x="14.3398" y="7.02344" width="2.92638" height="2.92638" fill="#FAFAFA"/>
+<rect x="17.2656" y="7.02344" width="2.92638" height="2.92638" fill="#FAFAFA"/>
+<path d="M21.6559 8.48663L20.1928 7.02344V9.94982H23.1191L21.6559 8.48663Z" fill="#FAFAFA"/>
+<rect x="20.1914" y="9.94922" width="2.92638" height="2.92638" fill="#FAFAFA"/>
+<rect x="8.48633" y="12.877" width="2.92638" height="2.92638" fill="#FAFAFA"/>
+<rect x="20.1914" y="12.877" width="2.92638" height="2.92638" fill="#FAFAFA"/>
+<rect x="8.48633" y="15.8027" width="2.92638" height="2.92638" fill="#FAFAFA"/>
+<rect x="11.4121" y="15.8027" width="2.92638" height="2.92638" fill="#FAFAFA"/>
+<rect x="14.3398" y="15.8027" width="2.92638" height="2.92638" fill="#FAFAFA"/>
+<rect x="17.2656" y="15.8027" width="2.92638" height="2.92638" fill="#FAFAFA"/>
+<path d="M21.6559 17.2653L20.1928 18.7285V15.8021H23.1191L21.6559 17.2653Z" fill="#FAFAFA"/>
+<rect x="8.48633" y="18.7285" width="2.92638" height="2.92638" fill="#FAFAFA"/>
+<path d="M8.48633 21.6562H11.4127V24.5826C9.79651 24.5826 8.48633 23.2724 8.48633 21.6562Z" fill="#FAFAFA"/>
+</g>
+<defs>
+<clipPath id="clip0_7511_59388">
+<rect width="17.5583" height="17.5583" fill="white" transform="translate(7.02344 7.02344)"/>
+</clipPath>
+</defs>
+</svg>

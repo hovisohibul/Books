@@ -1,0 +1,5 @@
+@reference "tailwindcss";
+
+.sidebar {
+  @apply lg:w-62.5 w-75 h-screen fixed top-0 left-0 bg-white rounded-r-lg shadow-lg z-40;
+}
