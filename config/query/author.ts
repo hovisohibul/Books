@@ -14,3 +14,17 @@ export const useAllAuthor = (params?: IParams) => {
     error,
   };
 };
+
+export const useDetailAuthor = (id: string) => {
+  const { data, isLoading } = useQuery({
+    queryKey: ["author", id],
+    queryFn: () => ENDP.author.getBydId(id),
+    retry: 1,
+    enabled: id ? true : false,
+  });
+
+  return {
+    authorItems: data?.results || [],
+    isLoading,
+  };
+};

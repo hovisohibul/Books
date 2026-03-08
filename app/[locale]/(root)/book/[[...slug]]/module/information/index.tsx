@@ -6,6 +6,7 @@ import { useBooksById } from "@/config/query/books";
 import { useFormatDate } from "@/lib/util";
 import { useRouter } from "next/navigation";
 import React from "react";
+import TableRead from "./component/TableRead";
 
 export default function Information({ slug }: { slug: string }) {
   const { booksItems, isLoading } = useBooksById(slug);
@@ -13,8 +14,6 @@ export default function Information({ slug }: { slug: string }) {
   const itemsBooks = booksItems.find(
     (item) => String(item.id) === slug,
   ) as IBooks;
-
-  const { push } = useRouter();
 
   const formatType = (type: string) => {
     switch (true) {
@@ -24,6 +23,22 @@ export default function Information({ slug }: { slug: string }) {
         return "HTML Version";
       case type.includes("epub"):
         return "Epub Format";
+      case type.includes("mobipocket"):
+        return "Mobi Ebook Image";
+      case type.includes("image"):
+        return "Image";
+      case type.includes("text/html; charset=utf-8"):
+        return "Text HTML";
+      case type.includes("ascii"):
+        return "Text ASCII";
+      case type.includes("text/plain; charset=utf-8"):
+        return "Text UTF-8";
+      case type.includes("application/zip"):
+        return "Zip";
+      case type.includes("application/octet-stream"):
+        return "Octet Stream";
+      case type.includes("application/rdf+xml"):
+        return "RDF";
     }
   };
 
@@ -49,28 +64,12 @@ export default function Information({ slug }: { slug: string }) {
           size={700}
           contentClass="min-w-[270px] max-h-[640px]"
         />
-        <Dropdown
-          data={arrayFormat}
-          title="Read"
-          className="bg-blue-600 text-white w-full"
-          render={(item, _, setOpen) => (
-            <div
-              className="cursor-pointer"
-              onClick={() => {
-                setOpen();
-                window.open(item.url, "_blank");
-              }}
-            >
-              {item.title}
-            </div>
-          )}
+        <TableRead
+          items={arrayFormat.map((item) => ({
+            title: item.title as string,
+            url: item.url,
+          }))}
         />
-        {/* <Button
-                    className='bg-blue-600 text-white'
-                    onClick={() => push(`./${slug}/text`)}
-                >
-                    Read
-                </Button> */}
       </div>
       <div className="flex flex-col gap-6">
         <h2 className="text-[24px] font-bold">{itemsBooks?.title}</h2>

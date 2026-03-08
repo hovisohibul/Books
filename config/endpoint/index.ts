@@ -15,8 +15,10 @@ export const ENDP = {
   },
   author: {
     get: (params?: IParams) => Client.get<IResAuthor>("/authors", params),
+    getBydId: (id: string) => Client.get<IResAuthorId>(`/authors/${id}`),
   },
   genre: {
     get: (params?: IParams) => Client.get<IResGenre>("/subjects", params),
+    getById: (id: string) => Client.get<IResGenreId>(`/subjects/${id}`),
   },
 };

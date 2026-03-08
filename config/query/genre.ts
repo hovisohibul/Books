@@ -14,3 +14,17 @@ export const useAllGenre = (params?: IParams) => {
     error,
   };
 };
+
+export const useGenreById = (id: string) => {
+  const { data, isLoading } = useQuery({
+    queryKey: ["genre", id],
+    queryFn: () => ENDP.genre.getById(id),
+    retry: 1,
+    enabled: id ? true : false,
+  });
+
+  return {
+    genreItems: data?.results || [],
+    isLoading,
+  };
+};

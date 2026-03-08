@@ -24,24 +24,6 @@ export default function HomeIndex() {
 
   return (
     <div className="p-5 flex flex-col gap-6">
-      <Mapping
-        data={bookItems}
-        columns="col5"
-        isLoading={isLoading}
-        size={10}
-        isCard
-        render={(item) => (
-          <CardHome
-            image={item.cover_image}
-            title={item.title}
-            author={item.authors.map((i) => i.name).join("")}
-            date={item.issued}
-            score={item.reading_ease_score}
-            summary={item.summary}
-            onClick={() => push(`/book/${item.id}`)}
-          />
-        )}
-      />
       <CarouselCard
         title="Category"
         data={collectItems}
@@ -124,6 +106,26 @@ export default function HomeIndex() {
             />
           );
         }}
+      />
+
+      <Mapping
+        data={bookItems}
+        title="Books"
+        columns="col5"
+        isLoading={isLoading}
+        size={10}
+        isCard
+        render={(item) => (
+          <CardHome
+            image={item.cover_image}
+            title={item.title}
+            author={item.authors.map((i) => i.name).join("")}
+            date={item.issued}
+            score={item.reading_ease_score}
+            summary={item.summary}
+            onClick={() => push(`/book/${item.id}`)}
+          />
+        )}
       />
     </div>
   );

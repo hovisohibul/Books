@@ -15,6 +15,7 @@ interface IMapping<T> {
   columns?: "" | "col1" | "col2" | "col3" | "col4" | "col5" | "col6";
   size?: number;
   isCard?: boolean;
+  title?: string;
 }
 
 export default function Mapping<T>({
@@ -26,6 +27,7 @@ export default function Mapping<T>({
   columns = "",
   size,
   isCard = false,
+  title,
 }: IMapping<T>) {
   const useColumns = (
     value: "" | "col1" | "col2" | "col3" | "col4" | "col5" | "col6",
@@ -90,10 +92,15 @@ export default function Mapping<T>({
   }
 
   return (
-    <div className={cn(className, useColumns(columns))}>
-      {data.map((item, index) => (
-        <div key={keyBy?.(item, index) ?? index}>{render(item, index)}</div>
-      ))}
-    </div>
+    <>
+      {title && (
+        <h3 className="text-[24px] font-medium leading-4 mb-3">{title}</h3>
+      )}
+      <div className={cn(className, useColumns(columns))}>
+        {data.map((item, index) => (
+          <div key={keyBy?.(item, index) ?? index}>{render(item, index)}</div>
+        ))}
+      </div>
+    </>
   );
 }
